@@ -1,0 +1,35 @@
+PASS finite fields: orders 2, 3, 4, 5, 7, 8, 9
+PASS alternating-word trace coefficients: 617 words
+PASS ambient character/kernel: q=2, ell=2, ambient order=8
+PASS ambient character/kernel: q=3, ell=3, ambient order=81
+PASS ambient character/kernel: q=2, ell=4, ambient order=64
+PASS matrix group: q=2, ell=2, order=4, C4 through C4 absent
+PASS matrix group: q=3, ell=2, order=9, C4 through C4 absent
+PASS matrix group: q=3, ell=3, order=27, C4 through C6 absent
+PASS matrix group: q=3, ell=4, order=243, C4 through C8 absent
+PASS matrix group: q=4, ell=4, order=1024, C4 through C8 absent
+PASS matrix group: q=2, ell=5, order=64, C4 through C10 absent
+PASS matrix group: q=2, ell=6, order=256, C4 through C12 absent
+PASS matrix group: q=8, ell=2, order=64, C4 through C4 absent
+PASS matrix group: q=9, ell=3, order=729, C4 through C6 absent
+PASS triangular group: q=3, m=1, order=9, exact C4 absent
+PASS triangular group: q=3, m=2, order=27, exact C6 absent
+PASS triangular group: q=4, m=4, order=1024, exact C10 absent
+PASS integral group/action: p=5; through zero C12=240, C14=0
+PASS integral group/action: p=7; through zero C12=2016, C14=0
+PASS ordered product: q=2, ell=2, r=3; edges=32, all 12 ordinary apex sets
+PASS ordered product: q=2, ell=2, r=4; edges=128, all 120 ordinary apex sets
+PASS ordered product: q=2, ell=2, r=5; edges=512, all 1140 ordinary apex sets
+PASS ordered product: q=3, ell=3, r=3; edges=2187, all 81 ordinary apex sets
+PASS coordinate equations: ell=2, r=3; edges=32, all 12 ordinary apex sets
+PASS coordinate equations: ell=2, r=4; edges=128, all 120 ordinary apex sets
+PASS coordinate equations: ell=3, r=3; edges=128, all 24 ordinary apex sets
+PASS coordinate equations: ell=3, r=4; edges=1024, all 496 ordinary apex sets
+PASS coordinate equations: ell=5, r=3; edges=2048, all 96 ordinary apex sets
+PASS central quotient transfer: q=2, ell=2; 64 labelled tuples
+PASS central quotient transfer: q=3, ell=3; 19683 labelled tuples
+PASS ordinary cover: all 560 triples on 16 vertices; 221184 colors, 27648 nonempty
+PASS every full color class: 64 distinct classes, all 1024 ordinary singleton links
+PASS nonsymmetric transfer: 560 selected triples; 3 full classes on 64 vertices, all 192 links
+PASS negative controls: action, center, sign, primitive, exact cycles, characteristic, correction
+All finite verification checks passed.

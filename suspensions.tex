@@ -1,0 +1,1014 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TW}{\mathrm{TW}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\author{Bernardo Quintero\\[-1pt]\small\href{mailto:bernardo.quintero@gmail.com}{bernardo.quintero@gmail.com}}
+\date{}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\sus}{\mathcal S^r}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Gph}{\mathcal B}
+\newcommand{\SL}{\operatorname{SL}}
+\hypersetup{pdftitle={Tur\'an and multicolour Ramsey bounds for suspensions of even cycles},
+ pdfauthor={Bernardo Quintero},
+ pdfsubject={Extremal hypergraphs and finite groups},
+ pdfkeywords={suspensions, even cycles, Turan numbers, multicolour Ramsey numbers, links, finite groups}}
+\title{\bfseries Tur\'an and multicolour Ramsey bounds\\for suspensions of even cycles}
+\begin{document}
+\maketitle
+\vspace{-2.3em}
+\begin{abstract}
+How many edges can a uniform hypergraph have if a prescribed even
+cycle is absent from every graph obtained by fixing all but two
+vertices of an edge? We lift dense bipartite graphs to hypergraphs
+in which all nonempty links have the same form. This improves the
+general lower bounds for suspensions of even cycles. We then use
+one coordinate of a group product to encode the positions of the
+vertices in an edge. This gives colourings of complete hypergraphs
+and determines the order of the multicolour Ramsey numbers for
+suspensions of the six-cycle and the ten-cycle.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A single graph with no short cycles can have many edges. Using a
+copy of that graph as the link of \emph{every} vertex of a triple
+system poses an extra constraint. If the link at $x$ contains
+$yz$, then the links at $y$ and $z$ must contain $xz$ and $xy$,
+respectively. We arrange this consistency by writing the edge test
+as a product in a finite group. The order of multiplication matters,
+which creates a second problem when we pass to Ramsey colourings.
+
+Throughout, graphs and hypergraphs are finite and simple. We fix
+the uniformity $r\ge3$ and an integer $\ell\ge2$. The
+\emph{suspension} $\sus F$ of a graph $F$ adds the same $r-2$ new
+vertices to every edge of $F$. In an $r$-graph, the link of an
+$(r-2)$-set $D$ consists of the pairs $xy$ disjoint from $D$ for
+which $D\cup\{x,y\}$ is an edge. Thus a copy of $\sus F$ is
+equivalent to a copy of $F$ in some link. We impose no restriction
+on which vertices play these roles.
+
+Write $\ex_r(n,\sus F)$ for the largest number of edges in an
+$n$-vertex $r$-graph containing no $\sus F$. Write $R_c(\sus F)$
+for the least $n$ such that every $c$-colouring of the $r$-subsets
+of an $n$-set contains a monochromatic $\sus F$. Constants in
+asymptotic notation may depend on $r$ and $\ell$.
+
+The same parameter describes both lower bounds. Put
+\[
+ a_\ell=
+ \begin{cases}
+  \ell & \text{if }\ell\in\{2,3,5\},\\
+  8 & \text{if }\ell=7,\\
+  \lceil 3(\ell-1)/2\rceil & \text{otherwise}.
+ \end{cases}
+\]
+The first bound transfers the edge count of the underlying graph
+to every uniformity.
+
+\begin{theorem}\label{thm:turan}
+For fixed $r\ge3$ and $\ell\ge2$,
+\[
+             \ex_r(n,\sus C_{2\ell})
+                   =\Omega\bigl(n^{r-1+1/a_\ell}\bigr).
+\]
+\end{theorem}
+
+The second bound uses a colouring of all $r$-sets of a single
+vertex set. The colouring assigns a colour to every edge, including those
+that would repeat a class in a fixed partition.
+
+\begin{theorem}\label{thm:ramsey}
+For fixed $r\ge3$ and $\ell\ge2$,
+\[
+             R_c(\sus C_{2\ell})
+                   =\Omega\bigl(c^{a_\ell/(a_\ell-1)}\bigr).
+\]
+\end{theorem}
+
+To see where these powers are sharp, consider an $r$-graph with no
+$\sus C_{2\ell}$. Each link has $O(n^{1+1/\ell})$ edges by the
+even-cycle theorem of Bondy and Simonovits~\cite{BS}. Each hyperedge
+occurs in $\binom r2$ links. Summing over the $\binom n{r-2}$ links,
+then applying the bound to a largest colour class, gives
+\[
+ \ex_r(n,\sus C_{2\ell})=O(n^{r-1+1/\ell}),\qquad
+ R_c(\sus C_{2\ell})=O(c^{\ell/(\ell-1)}).
+\]
+In particular, Theorem~\ref{thm:ramsey} gives two sharp orders.
+
+\begin{corollary}\label{cor:sharp}
+For every fixed $r\ge3$,
+\[
+       R_c(\sus C_6)=\Theta(c^{3/2}),\qquad
+       R_c(\sus C_{10})=\Theta(c^{5/4}).
+\]
+\end{corollary}
+
+\paragraph{Comparison with earlier bounds.}
+For four-cycles, Mubayi~\cite{Mubayi} proved the extremal order.
+Lazebnik and Mubayi~\cite[Theorem~2]{LM} obtained the stronger
+asymptotic formula $R_c(\sus C_4)\sim c^2$, using the prime-power
+lower bound and monotonicity. For six-cycles, Mukherjee~\cite{Muk}
+proved the extremal order for triples. Liu~\cite[Theorem~4]{Liu}
+established the extremal orders for both six- and ten-cycles in
+every uniformity. Our new conclusion in these two cases concerns
+Ramsey numbers.
+
+For the remaining lengths, Liu~\cite[Proposition~3]{Liu} recorded
+a general lower bound with exponent $r-1+1/(2\ell-1)$. For $C_8$
+and $r=3$, Mukherjee~\cite[Theorem~1.2]{Muk} had already obtained
+the stronger exponent $2+1/5$. Table~\ref{tab:comparison} makes
+this exception explicit. For instance, the gain above $r-1$ for
+$C_{14}$ increases from $1/13$ to $1/8$, using a graph exponent
+known since the work of Terlep and Williford~\cite{TW}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Lower bounds for suspensions. The two middle columns give
+the denominator $a$ in the Tur\'an exponent $r-1+1/a$. The last
+column gives the Ramsey exponent obtained here.}
+\label{tab:comparison}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cycle and range & Earlier $a$ & $a_\ell$ & Power of $c$\\
+\midrule
+$C_4$ \cite{Mubayi,LM} & 2 & 2 & 2\\
+$C_6$, $C_{10}$ \cite{Muk,Liu} & $\ell$ & $\ell$ & $\ell/(\ell-1)$\\
+$C_8$, $r=3$ \cite{Muk} & 5 & 5 & $5/4$\\
+$C_8$, $r\ge4$ \cite{Liu} & 7 & 5 & $5/4$\\
+$C_{12}$ \cite{Liu} & 11 & 8 & $8/7$\\
+$C_{14}$ \cite{Liu} & 13 & 8 & $8/7$\\
+$C_{2\ell}$, $\ell\ge8$ \cite{Liu} & $2\ell-1$ &
+ $\lceil3(\ell-1)/2\rceil$ & $a_\ell/(a_\ell-1)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Plan of the paper.}
+Section~\ref{sec:product} explains why an ordered product gives
+the desired links. Section~\ref{sec:colour} turns this construction
+into a colouring by making a vertex's position recoverable from
+its colour. Sections~\ref{sec:mat}--\ref{sec:tw} supply the groups,
+and Section~\ref{sec:finish} proves the two bounds.
+Appendix~\ref{sec:coords} identifies the matrix model with components
+of the Lazebnik--Ustimenko graphs.
+
+
+\section{A product that fixes all the links}\label{sec:product}
+
+Let $H$ be a finite group and $S\subseteq H$. The bipartite graph
+$\Gph(H,S)$ has two copies of $H$ as its classes. A vertex $x$ in
+the first is adjacent to a vertex $y$ in the second when $xy\in S$.
+No symmetry of $S$ is required.
+
+\begin{proposition}\label{prop:product}
+Let $F$ be a graph without isolated vertices. If $\Gph(H,S)$
+contains no $F$, then, for every $r\ge3$, there is an $r$-partite
+$r$-graph on $r|H|$ vertices with $|S||H|^{r-1}$ edges and no
+copy of $\sus F$.
+\end{proposition}
+
+\begin{proof}
+Take $r$ disjoint copies of $H$. In the order of the classes,
+declare a tuple to be an edge when
+\begin{equation}\label{eq:product}
+                         x_1x_2\cdots x_r\in S.
+\end{equation}
+The first $r-1$ entries and the product determine the last entry
+uniquely. This gives the stated edge count.
+
+An $(r-2)$-set meeting a class twice has empty link. Otherwise
+there are two free classes. Calling their variables $x,y$ in that
+order, the link condition is $A x B y C\in S$, for fixed group
+elements $A,B,C$. The bijections
+\[
+                         x\longmapsto A x B,\qquad
+                         y\longmapsto y C
+\]
+identify the link on those classes with $\Gph(H,S)$. All other
+vertices in the link are isolated. Thus no link contains $F$.
+\end{proof}
+
+For example, with four classes and the first and third entries
+fixed, the test is $x_1 x x_3 y\in S$. Both fixed factors can be
+absorbed into the coordinate $x$, without commuting any factors.
+This is why the construction works for a nonabelian group.
+
+We obtain such product tests from incidence geometries. An action
+is \emph{regular} on a set if for each ordered pair of its elements
+there is exactly one group element taking the first to the second.
+
+\begin{lemma}\label{lem:regular}
+Suppose that a group $H$ acts by automorphisms of a bipartite
+graph, regularly on the points and regularly on the lines.
+Fix a point $P_0$ and a line $L_0$, and put
+\[
+                 S=\{s\in H:P_0\text{ is incident with }sL_0\}.
+\]
+Then the graph is isomorphic to $\Gph(H,S)$.
+\end{lemma}
+
+\begin{proof}
+Label the points by $x\mapsto x^{-1}P_0$ and the lines by
+$y\mapsto yL_0$. Applying $x$ to both objects shows that their
+incidence is equivalent to $xy\in S$.
+\end{proof}
+
+\section{Recovering a vertex's position from the colour}\label{sec:colour}
+
+In a complete hypergraph, putting the vertices of each edge in
+increasing order does not give a consistent position to any one
+vertex. A direct remedy would use a family of partitions to separate
+all the edges, at a cost that grows with the number of vertices.
+Instead, we choose a colour that tells us where each vertex goes.
+Part of the colour is already needed to correct a sum of labels.
+The same data will distinguish the positions.
+
+\subsection{A transfer lemma for sums}
+
+We state the lemma for an arbitrary forbidden $r$-graph $J$ without
+isolated vertices. Let $p$ be prime, $q=p^e$, $k=\F_q$, and let
+$g,b$ be positive integers. In each of $r$ classes a vertex has
+coordinates $(u,\alpha)\in k^g\times k^b$. For each of $B$ indices
+$\nu$, take a set of admissible tuples in $(k^g)^r$ and a function
+$T_\nu$ from this set to $k^b$. Let $\mathcal H_\nu$ consist of the
+edges with admissible tuple and
+\begin{equation}\label{eq:sum}
+                         \sum_{i=1}^r\alpha_i
+                               =T_\nu(u_1,\ldots,u_r).
+\end{equation}
+The order in this equation is the order of the vertex classes.
+
+\begin{proposition}[Transfer for sums]\label{prop:transfer}
+Suppose every ordered tuple in $(k^g)^r$ is admissible for some
+index and each $\mathcal H_\nu$ contains no copy of $J$.
+Put $s=r-1$ and $D=(g+b-1)\binom r2+1$. If $q\ge D$ and $eb\ge s$,
+the complete $r$-graph on $q^{g+b}$ vertices admits a colouring
+with no monochromatic $J$ and at most
+\[
+ C B q^b\quad\text{colours},\qquad
+ C=D\,(p^s)_r\left(p\,r(r-1)\left\lceil\frac{2sg}{b}\right\rceil\right)^s,
+\]
+where $(z)_r=z(z-1)\cdots(z-r+1)$.
+\end{proposition}
+
+\begin{proof}
+We construct a cover by $J$-free colour classes. At the end, each
+edge can take any one colour that covers it.
+
+\paragraph{Separating the first coordinates.}
+Take the single vertex set $k^{g+b}$. Fix $D$ invertible linear
+changes of coordinates such that, for every edge, at least one of
+these changes gives distinct first coordinates $u_1,\ldots,u_r$
+in $k^g$. To do this, view each vertex as the coefficient vector of
+a polynomial of degree at most $g+b-1$. At each of $D$ distinct
+field elements, use evaluation as the first scalar coordinate and
+extend it to a basis of the dual space. Two distinct vertices agree
+at at most $g+b-1$ evaluations, so the union of the bad evaluations
+over all pairs of an edge misses at least one choice.
+
+\paragraph{Splitting the label.}
+Fix an additive identification
+\[
+                    k^b\simeq\bigoplus_{j=1}^{s}K_j,\qquad
+                    K_j=\F_{p^{m_j}},
+\]
+where the positive integers $m_j$ sum to $eb$ and differ by at
+most one. For each $j$, choose a nonzero $\F_p$-linear form
+$\lambda_j:K_j\to\F_p$ and $\delta_j$ with $\lambda_j(\delta_j)=1$.
+Fix a list of $\lceil eg/m_j\rceil$ maps $k^g\to K_j$ that together
+distinguish any two elements of $k^g$. One can simply split the $eg$
+scalar coordinates over $\F_p$ into blocks of size $m_j$, padding
+the last block with zeros.
+
+\paragraph{What a colour records.}
+A colour $\kappa$ chooses a change of coordinates, an index $\nu$
+and, for every $j$, a map $h_j$ from the list, distinct positions
+$i_j,k_j$ in $[r]=\{1,\ldots,r\}$, a scalar $d_j\in\F_p$ and a
+multiplier $c_j\in K_j$. With these choices, the signature of a
+vertex in the chosen coordinates is
+\[
+              \sigma_\kappa(u)
+                      =\big(\lambda_j(c_j h_j(u))\big)_{j=1}^s.
+\]
+The last item of the colour is an ordered list of $r$ distinct
+signatures $\sigma_1,\ldots,\sigma_r$ in $\F_p^s$. Such lists exist
+since $p^{r-1}\ge r$.
+
+A vertex with signature $\sigma_i$ is assigned position $i$.
+Vertices whose signatures are not on the list are unused. Define
+\[
+ \psi_\kappa(u,\alpha)=(i,u,\alpha+\Delta_i(u)),\qquad
+ (\Delta_i(u))_j=
+ \begin{cases}
+ c_j h_j(u)-d_j\delta_j & \text{if }i=i_j,\\
+ -c_j h_j(u) & \text{if }i=k_j,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+This map is injective on the vertices assigned a position. Its
+image records the position and $u$, which determine the translation
+to undo, and the original coordinate change is invertible.
+The colour covers an edge if its vertices occupy all $r$ positions
+and their images form an edge of $\mathcal H_\nu$. Consequently
+the entire colour class embeds in $\mathcal H_\nu$, so it
+contains no $J$.
+
+
+\paragraph{Finding a colour for a given edge.}
+Choose coordinates that separate its $u$'s, order its vertices
+arbitrarily and choose an admissible index $\nu$. The required
+correction in \eqref{eq:sum} is
+\[
+                   R=T_\nu(u_1,\ldots,u_r)-\sum_i\alpha_i.
+\]
+At step $j$, choose two positions $i_j,k_j$ with the same
+signature so far, if such a pair remains. Otherwise choose any
+two distinct positions. Choose $h_j$ so that
+$z=h_j(u_{i_j})-h_j(u_{k_j})\ne0$. With $R_j$ the $j$th block
+of $R$, put
+\[
+           d_j=1-\lambda_j(R_j),\qquad
+           c_j=(R_j+d_j\delta_j)/z.
+\]
+The two translations sum to $c_jz-d_j\delta_j=R_j$ in this block.
+At the same time, the two new signature entries differ by
+$\lambda_j(c_jz)=1$. Thus the number of distinct partial
+signatures increases at each step until it reaches $r$. Earlier
+differences persist. After $r-1$ steps all signatures are distinct
+and all blocks of the sum are correct. Recording those signatures
+in the chosen order produces a colour that covers the edge.
+
+\paragraph{Counting colours.}
+The number of records is
+\begin{equation}\label{eq:records}
+ D B (p^s)_r
+       \prod_{j=1}^s\bigl(\lceil eg/m_j\rceil\,r(r-1)p\,|K_j|\bigr).
+\end{equation}
+The multipliers contribute exactly $\prod_j|K_j|=q^b$.
+Since $m_j\ge\lfloor eb/s\rfloor\ge eb/(2s)$, the remaining
+factors give the stated bound.
+\end{proof}
+
+The constant can be large. For example, if $p=2$, $r=3$,
+$g=b=1$ and $e$ is even, the exact count in \eqref{eq:records}
+is $55\,296\,Bq$. The feature we need is that the factor multiplying
+$Bq^b$ is independent of $e$.
+
+The transfer of DeStefano, Mahon, Simutis and Tait~\cite[Theorem~1]{DMST}
+starts from a partite colouring with $O(n^\beta)$ colours and
+requires $\beta>r-2$. In our applications $\beta<1$.
+Proposition~\ref{prop:transfer} uses the extra structure of
+\eqref{eq:sum} to work in this range. Lazebnik and Mubayi
+\cite[Section~5]{LM} gave decompositions of complete hypergraphs
+under symmetry hypotheses. Here $T_\nu$ may depend on the order
+of all its arguments.
+
+\subsection{Using a central coordinate}
+
+The two pieces of group structure below have different roles.
+One locates the product in a translate of $S$. The other supplies
+the additive label in \eqref{eq:sum}.
+
+\begin{proposition}\label{prop:central}
+Let $q=p^e$ with $p$ prime, let $k=\F_q$ and let $H$ be a group
+of order $q^a$, where $a\ge2$. Suppose $\pi:H\to(k,+)$ is a
+homomorphism taking $S\subset H$ bijectively onto $k$, and
+$\ker\pi$ contains a subgroup $Z$ central in $H$ and isomorphic
+to $(k,+)$. If $\Gph(H,S)$ contains no $F$, where $F$ has no
+isolated vertices, then for $r\ge3$ and
+\[
+                q\ge(a-1)\binom r2+1,\qquad e\ge r-1,
+\]
+the complete $r$-graph on $q^a$ vertices admits a colouring with
+at most $Cq^{a-1}$ colours and no monochromatic $\sus F$.
+Here $C$ is the constant in Proposition~\ref{prop:transfer}
+with $g=a-1$ and $b=1$.
+\end{proposition}
+
+\begin{proof}
+Identify $H/Z$ with $k^{a-1}$ by any bijection. Choose a section
+$\tau:H/Z\to H$ and an isomorphism $\zeta:(k,+)\to Z$.
+Each group element is uniquely $\tau(u)\zeta(\alpha)$. Put
+$K=\ker\pi$ and use bars for images in $H/Z$.
+
+The sets $\bar S\nu$ with $\nu\in K/Z$ partition $H/Z$.
+Indeed, the homomorphism induced by $\pi$ first determines a
+unique $s\in S$ with the required image. Left multiplication by
+$\bar s^{-1}$ then determines $\nu$. There are $B=q^{a-2}$
+indices. Fix a lift $\widehat\nu\in K$ for each one.
+
+An ordered tuple is admissible for $\nu$ when its product in $H/Z$
+belongs to $\bar S\nu$. For such a tuple define $T_\nu$ by
+\[
+             \tau(u_1)\cdots\tau(u_r)
+                     =s\widehat\nu\,\zeta(-T_\nu(u_1,\ldots,u_r)).
+\]
+The choice of $s$ just described and the isomorphism $\zeta$
+give existence and uniqueness. Since $Z$ is central, the label
+equation \eqref{eq:sum} says precisely that the product of the
+$r$ group elements belongs to $S\widehat\nu$. Multiplying the
+last variable on the right by $\widehat\nu^{-1}$ identifies this
+system with \eqref{eq:product}. Proposition~\ref{prop:product}
+excludes $\sus F$, so Proposition~\ref{prop:transfer} gives
+$CBq=Cq^{a-1}$ colours.
+\end{proof}
+
+The coordinate changes in the transfer act on the parameters of a
+vertex. No compatibility between those changes and multiplication
+in $H$ is needed.
+
+
+\section{A matrix model for the general bound}\label{sec:mat}
+
+Lazebnik and Ustimenko~\cite{LU93,LU95} constructed the graphs
+$D(k,q)$. By passing to components, Lazebnik, Ustimenko and
+Woldar~\cite[Theorem~3.2]{LUW} obtained the graph parameters
+needed here. We describe the components using matrices so that
+the two maps required by Proposition~\ref{prop:central} are
+visible. The degree of a trace then gives a short proof of the
+girth bound. For a different short proof see Taranchuk~\cite{Tar}.
+Appendix~\ref{sec:coords} gives the coordinate identification.
+
+\subsection{The group and the curve}
+
+In this section $\ell\ge3$ and $k=\F_q$. For $j\ge2$ let $G_j$
+be the subgroup of $\SL_2(k[t]/(t^j))$ consisting of matrices
+\[
+  \begin{pmatrix} A & B\\ C & D\end{pmatrix}
+         \equiv\begin{pmatrix}1 & B(0)\\0 & 1\end{pmatrix}\pmod t.
+\]
+We may choose $A,B,C$ freely subject to the displayed congruence.
+The entry $D=(1+BC)/A$ is then determined, so $|G_j|=q^{3j-2}$.
+Write $E_{ij}$ for a matrix unit. Use the group
+\[
+ G=
+ \begin{cases}
+ G_m &\text{if }\ell=2m-1,\\
+ G_{m+1}/\{I+ct^mE_{12}:c\in k\} &\text{if }\ell=2m.
+ \end{cases}
+\]
+In the second case the subgroup is central because every reduction
+modulo $t$ commutes with $E_{12}$. The quotient forgets just the
+coefficient of $t^m$ in the upper right entry.
+
+Write $B_i,C_i$ for the coefficients of $t^i$ in $B,C$.
+Under multiplication both $B_0$ and $C_1$ add, and both survive
+the quotient. The homomorphism $\chi=B_0+C_1$ is onto, as one
+sees on upper unitriangular matrices. Its kernel $H$ has order
+\[
+ |H|=
+ \begin{cases}
+ q^{3m-3}&\text{if }\ell=2m-1,\\
+ q^{3m-1}&\text{if }\ell=2m,
+ \end{cases}
+ \qquad\text{that is,}\quad |H|=q^{\lceil3(\ell-1)/2\rceil}.
+\]
+We use two types of elementary matrices and their products
+\[
+    U(x)=I+xE_{12},\qquad L(y)=I+tyE_{21},\qquad
+    s(x)=U(x)L(-x).
+\]
+The set $S=\{s(x):x\in k\}$ lies in $H$, and the homomorphism
+$\pi=B_0$ on $H$ satisfies $\pi(s(x))=x$.
+
+\subsection{Why short cycles are impossible}
+
+A cycle would give a polynomial word close to the identity at
+$t=0$. Its trace is closer still, since the first-order change in
+the trace vanishes at the identity in determinant one.
+
+\begin{lemma}\label{lem:trace}
+For the matrix group $H$ and set $S$ above, the graph
+$\Gph(H,S)$ has no cyclically nonbacktracking closed walk of
+length at most $2\ell$.
+\end{lemma}
+
+\begin{proof}
+Suppose that such a walk has length $2h$. Give each edge $xy$
+its label $xy\in S$, with $x$ in the first class. Two consecutive
+labels differ, including at the closing vertex, since fixing one
+endpoint and the label determines the other endpoint.
+
+Write the labels in cyclic order as $s(z_1),\ldots,s(z_{2h})$,
+starting in the first class. The alternating word
+\[
+             M=s(z_1)s(z_2)^{-1}\cdots
+                     s(z_{2h-1})s(z_{2h})^{-1}
+\]
+is the identity in $G$. The product telescopes because
+$(x_i y_i)(x_{i+1}y_i)^{-1}=x_i x_{i+1}^{-1}$ at the intermediate
+vertex $y_i$.
+
+Now form the same word over the polynomial ring $k[t]$, before
+any reduction. Using
+$s(x)s(y)^{-1}=U(x)L(y-x)U(-y)$ and cycling the last upper
+factor to the front inside the trace gives
+\[
+        \tr M=\tr\prod_{i=1}^h U(\alpha_i)L(\beta_i),\qquad
+        \alpha_i=z_{2i-1}-z_{2i-2},\qquad
+        \beta_i=z_{2i}-z_{2i-1},
+\]
+with $z_0=z_{2h}$. None of these differences vanishes.
+The factor
+\[
+         U(\alpha)L(\beta)=
+         \begin{pmatrix}1+t\alpha\beta&\alpha\\ t\beta&1\end{pmatrix}
+\]
+has degree one. Its leading matrix has zero second column and
+upper left entry $\alpha\beta$. Thus $\tr M-2$ has degree exactly
+$h$, with leading coefficient $\prod_i\alpha_i\beta_i$.
+
+On the other hand, $\det M=1$ gives
+\[
+                           \tr M-2=-\det(M-I).
+\]
+For $\ell=2m-1$ all entries of $M-I$ are divisible by $t^m$.
+For $\ell=2m$ the upper right entry is divisible by $t^m$
+and the other three by $t^{m+1}$. In both cases $t^{\ell+1}$
+divides the determinant. This contradicts $h\le\ell$.
+\end{proof}
+
+\subsection{The central subgroup}
+
+For odd $\ell=2m-1$ take $Z=\{I+ct^{m-1}E_{12}:c\in k\}$.
+For even $\ell=2m$ take the images of
+\[
+                           I+ct^m\operatorname{diag}(1,-1).
+\]
+In the odd case centrality follows by reduction modulo $t$.
+In the even case commuting the diagonal term past a matrix
+changes only the upper right coefficient of degree $m$, which
+the quotient forgets. In both cases the parameter $c$ adds,
+the subgroup lies in $\ker\pi\subset H$, and $|Z|=q$. This
+verifies all the group hypotheses in arbitrary characteristic.
+No generation assumption on $S$ enters the argument.
+
+
+\section{The Wenger graphs}\label{sec:wenger}
+
+For $\ell=5$ the matrix group has order $q^6$, whereas we need
+$q^5$. The Wenger graphs~\cite{Wenger} give the smaller group.
+We treat $\ell=2,3,5$ together, using the monomial coordinates
+of Lazebnik and Viglione~\cite{LV02}, as in
+\cite[Section~4.4, equation~(8)]{LW}.
+
+Put $m=\ell-1$ and $P(t)=(t,t^2,\ldots,t^m)^{\mathsf T}$.
+Over $k=\F_q$, the two classes have vertices $(s,U)$ and $(t,V)$
+with $s,t\in k$ and $U,V\in k^m$. The incidence condition is
+\begin{equation}\label{eq:wenger}
+                             U+V=sP(t).
+\end{equation}
+
+\begin{lemma}\label{lem:wenger}
+For $\ell\in\{2,3,5\}$ the graph in \eqref{eq:wenger} contains
+no $C_{2\ell}$ over any finite field.
+\end{lemma}
+
+\begin{proof}
+Suppose the successive first-class vertices of a cycle are
+$(s_i,U_i)$ and the intermediate vertices are $(t_i,V_i)$,
+with cyclic indices $1\le i\le\ell$. Consecutive $s_i$'s are
+distinct, as are consecutive $t_i$'s, since either first scalar
+and an incident vertex determine the other vertex.
+Subtract the two equations at each $(t_i,V_i)$ and add. Including
+the telescoping equation for the scalars gives
+\[
+                     \sum_i(s_i-s_{i+1})t_i^j=0
+                              \qquad(0\le j<\ell).
+\]
+Group equal values of $t_i$. The Vandermonde matrix on the
+distinct values has full column rank, so the coefficients in
+each group sum to zero. Each value must therefore occur at least
+twice. For $\ell=2$ this contradicts distinctness. For $\ell=3,5$
+it would give a proper colouring of an odd cycle with at most
+two colours.
+\end{proof}
+
+We now exhibit the regular action needed for the same transfer as
+in Section~\ref{sec:mat}. Translation in $t$ acts on the monomials
+by a lower triangular matrix $R_a$ with diagonal entries one,
+defined by the polynomial identity
+\[
+                       P(t+a)=R_a P(t)+P(a).
+\]
+For $a\in k$ and $d\in k^m$, act on the two classes by
+\begin{align*}
+ (s,U)&\longmapsto (s-a,\ R_aU+sP(a)+d),\\
+ (t,V)&\longmapsto (t+a,\ R_aV-aP(t+a)-d).
+\end{align*}
+The difference between the two sides of \eqref{eq:wenger} is
+multiplied by $R_a$, so these bijections preserve incidence in
+both directions. The maps form a group $H$ with multiplication
+\[
+             (a,d)(b,f)=(a+b,\ d+R_af-bP(a)).
+\]
+This follows by substitution and $R_aR_b=R_{a+b}$, an identity
+of polynomial translations valid even over small fields.
+
+The two origins have images $(-a,d)$ and $(a,-aP(a)-d)$,
+respectively. Each image determines $a,d$ uniquely, so the
+action is regular on each class. By Lemma~\ref{lem:regular}
+the graph is $\Gph(H,S)$, and the line images through the
+point origin give $S=\{(a,-aP(a)):a\in k\}$.
+The group has order $q^\ell$. The projection $\pi(a,d)=a$
+maps $S$ bijectively onto $k$, and translations of the last
+coordinate of $d$ form the required central subgroup since every
+$R_a$ fixes the last basis vector.
+
+This recovers the extremal orders used by Liu~\cite[Section~4]{Liu}
+for $\ell=3,5$ and gives a common route to the two Ramsey
+bounds. For $\ell=2$ the colour count gives the order already
+implied by the sharper bounds of Lazebnik and Mubayi
+\cite[Theorem~2]{LM}.
+
+
+\section{Using the Terlep--Williford graph for the fourteen-cycle}
+\label{sec:tw}
+
+At $\ell=7$ the matrix construction gives $q^9$ vertices in
+each class. The Terlep--Williford graph $\TW(q)$~\cite{TW} has
+only $q^8$. Terlep and Williford already obtained the graph
+exponent $9/8$ and described transitivity on three-edge paths.
+For the transfer we need a subgroup acting regularly on each
+class, together with a particular central coordinate.
+
+We use the equations and the account of the $C_{14}$ exclusion
+in Lazebnik and Wang~\cite[Section~4.7, Theorem~23 and the
+paragraph following it]{LW}. The graph over the algebraic
+numbers has no $C_{14}$, by the calculation of Terlep and
+Williford reported there. Hence we may fix a sufficiently large
+prime $p$ and use \emph{all} powers $q=p^e$. Indeed, a cycle is
+specified by finitely many integral polynomial equations and
+inequalities, with a finite choice of which coordinates witness
+distinctness. In each case invert the required product of
+differences by an auxiliary variable. A Nullstellensatz identity
+over the rationals, after clearing denominators, excludes solutions
+over every field outside finitely many characteristics. This is
+the only cycle-exclusion input needed in this section.
+
+\subsection{Coordinates adapted to translations}
+
+For the rest of the section $k=\F_q$ has characteristic at least
+five. Write a point as $(x,y,a,b,c,d,e,f)$ and a line as
+$(m,L,M,N,J,K,R,T)$. In the coordinates of~\cite{LW}, incidence
+means
+\begin{equation}\label{eq:tw}
+\begin{aligned}
+ &y+L=xm,\quad a+M=xL,\quad b+N=xM,\quad c+J=xN,\\
+ &d+K=yM-2aL+bm,\\
+ &e+R=xK+yN-3bL+2cm,\\
+ &f+T=2yK-3dL+em.
+\end{aligned}
+\end{equation}
+The scalar $x$ parametrises a line, and a point lies on a unique
+line of each slope $m$. To lift affine maps from the $(x,y)$-plane
+we replace the last six point coordinates by a column $W$.
+The change is triangular, given by
+\begin{equation}\label{eq:twchange}
+\begin{aligned}
+ 2W_1&=xy-a,                &6W_2&=2x^2y-ax-b,\\
+ 12W_3&=3x^3y-ax^2-bx-c,   &6W_4&=2xy^2-2ay-d,\\
+ 24W_5&=6x^2y^2-4axy-2by-dx-e,\qquad
+ &24W_6&=6xy^3-6ay^2-3dy-f.
+\end{aligned}
+\end{equation}
+It has invertible diagonal. On a fixed line, substituting
+\eqref{eq:tw} and differentiating with respect to $x$ gives
+\[
+              W'=\Phi(x,y),\qquad
+              \Phi(x,y)=(y,xy,x^2y,y^2,xy^2,y^3)^{\mathsf T}.
+\]
+Here $y'=m$, $a'=L$, $b'=M$, $c'=N$ and
+$d'=2(mM-L^2)$, which give the last two derivatives by
+\eqref{eq:tw}. All six restricted polynomials have degree at
+most four. Consequently a line is specified by its slope $m$
+and its point $(0,\beta,V)$ at $x=0$, and has equations
+\[
+              y=mx+\beta,\qquad
+              W=V+\int_0^x\Phi(t,mt+\beta)\,dt .
+\]
+The integral denotes the polynomial primitive with constant
+term zero. Only division by $1,2,3,4$ is involved.
+
+\subsection{An action regular on both classes}
+
+For $a,b\in k$ consider the plane map
+$\gamma(x,y)=(x+a,y+b+ax)$. The six entries of $\Phi$ are
+precisely the monomials of total degree at most three containing
+$y$. There is thus a unique decomposition of polynomials
+\[
+    \Phi(\gamma(x,y))=M_\gamma\Phi(x,y)+P_\gamma(x),\qquad
+    H_\gamma(x)=\int_0^x P_\gamma(t)\,dt.
+\]
+In the given order $M_\gamma$ is lower triangular with ones on
+the diagonal. Lift the map, for each $w\in k^6$, by
+\begin{equation}\label{eq:lift}
+  (x,y,W)\longmapsto
+       \bigl(x+a,y+b+ax,\ M_\gamma W+H_\gamma(x)+w\bigr).
+\end{equation}
+Differentiation along a line shows that its image has the
+required derivative. The new abscissa is $x+a$, so evaluation
+at $x=-a$ gives the new intercept data. Explicitly the line map
+is
+\[
+ \begin{aligned}
+ m'&=m+a,\qquad \beta'=\beta+b-a(m+a),\\
+ V'&=M_\gamma\left(V+\int_0^{-a}\Phi(t,mt+\beta)\,dt\right)
+                       +H_\gamma(-a)+w.
+ \end{aligned}
+\]
+This is bijective, since we can recover $m,\beta$ and then $V$.
+The point map is bijective too, and each line maps onto its image
+line as $x+a$ runs over $k$. Incidence is therefore preserved
+in both directions.
+
+The maps form a group $H$. On the plane the product has parameters
+$(a+a',b+b'+aa')$. The matrices multiply by uniqueness of the
+polynomial decomposition. In a composition the two primitives
+combine to give the primitive of the composite up to a constant,
+which is absorbed by $w$. This gives closure, and the finite
+family consists of bijections and contains the identity.
+
+The point origin maps to $(a,b,w)$. The line with data
+$(m,\beta,V)=(0,0,0)$ maps to
+$(a,b-a^2,H_\gamma(-a)+w)$. Each image parametrises its entire
+class bijectively, so the group has order $q^8$ and acts
+regularly on both classes. Apply Lemma~\ref{lem:regular} at these
+origins. The homomorphism $\pi$ taking a transformation to $a$
+reads the slope of the image line, so it is bijective on $S$.
+Translations in the last coordinate of $W$ lie in $\ker\pi$ and
+are central since $M_\gamma$ fixes the last basis vector.
+This supplies the group required by Proposition~\ref{prop:central}.
+
+
+\section{Choosing the field size}\label{sec:finish}
+
+\begin{proof}[Proof of Theorems~\ref{thm:turan} and~\ref{thm:ramsey}]
+For $\ell=2,3,5$ take the group of Section~\ref{sec:wenger}.
+For $\ell=7$ take the group of Section~\ref{sec:tw}, fixing one
+sufficiently large prime. For the other values use
+Section~\ref{sec:mat}. Outside Section~\ref{sec:tw} any fixed
+prime will do. Thus for all sufficiently large powers $q$ of
+one fixed prime we have a group $H$ of order $q^{a_\ell}$ and
+a set $S$ of size $q$ for which $\Gph(H,S)$ is $C_{2\ell}$-free.
+
+Choose the largest such power with $r q^{a_\ell}\le n$.
+Then $q^{a_\ell}=\Theta(n)$. Proposition~\ref{prop:product}
+gives $q^{1+a_\ell(r-1)}$ edges, and adding isolated vertices
+proves Theorem~\ref{thm:turan}.
+
+For the Ramsey bound use Proposition~\ref{prop:central}, now
+choosing the largest such power with $Cq^{a_\ell-1}\le c$.
+The conditions on $q$ and $e$ hold for large $c$.
+Consecutive powers have fixed ratio, so the resulting colouring
+has $\Theta(c^{a_\ell/(a_\ell-1)})$ vertices. This proves
+Theorem~\ref{thm:ramsey}.
+\end{proof}
+
+For $C_8$ and for $\ell\ge6$ there is still a gap between
+$a_\ell$ and $\ell$. In particular, the improvement for
+$C_{14}$ concerns the simultaneous constraints in the hypergraph
+links. The underlying graph exponent remains $9/8$.
+
+\appendix
+\section{Which Lazebnik--Ustimenko graph occurs?}\label{sec:coords}
+
+We give the identification explicitly since the whole group
+in Section~\ref{sec:mat} can give a disconnected graph.
+Group descriptions of these graphs have a long history.
+The Lie-theoretic background is discussed by Ustimenko and
+Woldar~\cite{UW} and Woldar~\cite{Woldar}. Ustimenko~\cite{Ust}
+gave a coset description of the component. See also
+Graham~\cite[Section~1.2]{Graham} on the earlier group actions.
+Here we need the particular product test, the homomorphism
+$\pi$ and a central subgroup for the transfer.
+
+\begin{proposition}\label{prop:identify}
+For the matrix model of Section~\ref{sec:mat}, let $d=2\ell-3$.
+The graph $\Gph(H,S)$ is isomorphic to a union of components
+of $D(d,q)$ including the component of the zero edge.
+For $q>4$ it is isomorphic to a single component $CD(d,q)$.
+\end{proposition}
+
+\begin{proof}
+Use the coordinates of Cheng, Chen and Tang~\cite{CCT},
+as presented by Xu, Cheng and Tang~\cite[equation~(1)]{XCT}.
+In their graph $\Lambda_{d,q}\cong D(d,q)$, write the point
+and line as $(l_0,\ldots,l_d)$ and $(r_0,\ldots,r_d)$,
+respectively. They satisfy $l_1=l_2$ and $r_1=0$.
+Adjacency means that for $2\le i\le d$,
+\begin{equation}\label{eq:tang}
+        l_i+r_i=
+        \begin{cases}
+           r_0l_{i-2}&\text{if } i\equiv2,3\pmod4,\\
+           l_0r_{i-2}&\text{if } i\equiv0,1\pmod4.
+        \end{cases}
+\end{equation}
+
+First regard an element $M\in G$ as an edge. Its endpoints are
+the cosets $M U(k)$ and $M L(k)$, where $U(k),L(k)$ are the
+two elementary subgroups. Each coset has a unique representative
+in $H$ since $\chi$ restricts to a bijection on either subgroup.
+With $z=\chi(M)$, label the endpoints by
+\[
+                 x=(M U(-z))^{-1},\qquad y=M L(-z).
+\]
+Their product is $U(z)L(-z)=s(z)$. Conversely, $xy=s(z)$ gives
+the unique edge $M=x^{-1}U(z)$. This is exactly $\Gph(H,S)$.
+
+
+Write $A_i,B_i,C_i,D_i$ for the entry coefficients of $M$.
+Assign $r_0=B_0$, $r_1=0$ and, for $j\ge0$ retaining just
+indices at most $d$, assign
+\begin{equation}\label{eq:extract}
+       l_{4j}=C_{j+1},\qquad l_{4j+1}=A_{j+1},\qquad
+       r_{4j+2}=D_{j+1},\qquad r_{4j+3}=B_{j+1}.
+\end{equation}
+Complete the remaining coordinates by \eqref{eq:tang}.
+The coefficient of $t$ in the determinant gives
+$A_1=B_0C_1-D_1$, so $l_1=l_2$ as required. The edge determines
+$M$. For $\ell=2m-1$ the last four entries specified by
+\eqref{eq:extract} are $C_{m-1},A_{m-1},D_{m-1},B_{m-1}$.
+This accounts for every coefficient through degree $m-1$.
+For $\ell=2m$ the last two entries are $l_{4m-4}=C_m$ and
+$l_{4m-3}=A_m$. The determinant fixes $D_m$ and the quotient
+discards $B_m$.
+
+It remains to check the vertices. Right multiplication by
+$U(h)$ adds $h$ times the first column to the second and
+increases $r_0$ by $h$. Thus it preserves the $l_i$ in
+\eqref{eq:extract} and the differences
+$r_0l_{i-2}-r_i$ in \eqref{eq:tang}. As $h$ varies, the
+resulting edges exhaust the $q$ neighbours of that point.
+Right multiplication by $L(h)$ adds $th$ times the second column
+to the first and increases $l_0$ by $h$. It preserves the
+$r_i$ in \eqref{eq:extract} and the differences $l_0r_{i-2}-l_i$,
+giving all neighbours of the line. If two different cosets on
+the same side gave the same vertex, each edge at that vertex
+would have a preimage in each coset, contradicting injectivity.
+The image is therefore a union of components. The identity
+matrix gives the zero edge.
+
+For $q>4$, each component has $q^{d-\lfloor(d+2)/4\rfloor+1}$
+vertices in each class by the component counts of
+Lazebnik, Ustimenko and Woldar~\cite{LUW96} and Lazebnik and
+Viglione~\cite{LV04}, see also~\cite[Theorem~64]{LW}.
+This is $q^{\lceil3(\ell-1)/2\rceil}=|H|$, as claimed.
+\end{proof}
+
+The walk polynomials in~\cite[Section~2]{XCT} occur in the
+same matrices. For example, in the upper left entry of
+$\prod_{i=1}^h U(u_i)L(v_i)$ the coefficient of $t^{h-s}$
+is $\rho_s(u_1,v_1,\ldots,u_h,v_h)$.
+Indeed, a product contributing to that entry selects an alternating
+subsequence starting with an upper and ending with a lower
+off-diagonal entry, or selects the empty subsequence. The omitted
+variables form runs of even length, so each run is uniquely tiled
+by deleted adjacent pairs. This is the defining sum for $\rho_s$.
+The trace argument uses the top coefficient and the determinant
+at the same time.
+
+
+\section*{Verification and disclosure}
+
+The accompanying Lean formalization proves the product construction
+for ordered tuples, including the exclusion of arbitrary copies
+of the suspension. It proves Propositions~\ref{prop:transfer} and
+\ref{prop:central} for colourings of all unordered $r$-sets,
+with the stated colour counts. It also verifies the trace
+argument for alternating matrix words. The identification with
+the graph families, the verification of the group hypotheses
+in each family and the asymptotic deductions use the arguments
+in the text. The fourteen-cycle input is the published result
+discussed in Section~\ref{sec:tw}.
+
+A separate script tests small instances of the constructions.
+The proofs do not depend on these tests.
+
+\medskip
+\noindent The author used AI in the research, Lean formalization, verification and writing of this work.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BS}
+J.~A. Bondy and M. Simonovits,
+\doi{10.1016/0095-8956(74)90052-5}{Cycles of even length in graphs},
+\emph{J. Combin. Theory Ser. B} \textbf{16} (1974), 97--105.
+
+\bibitem{CCT}
+X. Cheng, W. Chen and Y. Tang,
+\doi{10.1016/j.disc.2014.07.004}{On the girth of the bipartite graph $D(k,q)$},
+\emph{Discrete Math.} \textbf{335} (2014), 25--34.
+
+\bibitem{DMST}
+Z. DeStefano, H. Mahon, F. Simutis and M. Tait,
+\doi{10.37236/10761}{Multicolor Ramsey numbers for Berge cycles},
+\emph{Electron. J. Combin.} \textbf{29} (2022), P4.26.
+
+\bibitem{Graham}
+P. Graham, \href{https://hexagonmath.org/2612.01430v1}{Erskine's order
+conjecture for the automorphism group of $CD(k,q)$ holds for odd
+prime powers $q>3$}, Hexagon 2612.01430v1 (2026), preprint.
+
+\bibitem{LM}
+F. Lazebnik and D. Mubayi, \doi{10.1006/aama.2001.0794}{New lower bounds
+for Ramsey numbers of graphs and hypergraphs},
+\emph{Adv. Appl. Math.} \textbf{28} (2002), 544--559.
+
+\bibitem{LU93}
+F. Lazebnik and V.~A. Ustimenko,
+\doi{10.1006/eujc.1993.1048}{New examples of graphs without small cycles and of large size},
+\emph{European J. Combin.} \textbf{14} (1993), 445--460.
+
+\bibitem{LU95}
+F. Lazebnik and V.~A. Ustimenko,
+\doi{10.1016/0166-218X(94)00058-L}{Explicit construction of graphs with an arbitrary
+large girth and of large size}, \emph{Discrete Appl. Math.} \textbf{60} (1995), 275--284.
+
+\bibitem{LUW}
+F. Lazebnik, V.~A. Ustimenko and A.~J. Woldar,
+\doi{10.1090/S0273-0979-1995-00569-0}{A new series of dense graphs of high girth},
+\emph{Bull. Amer. Math. Soc.} \textbf{32} (1995), 73--79.
+
+\bibitem{LUW96}
+F. Lazebnik, V.~A. Ustimenko and A.~J. Woldar,
+\doi{10.1016/S0012-365X(96)83019-6}{A characterization of the components
+of the graphs $D(k,q)$}, \emph{Discrete Math.} \textbf{157} (1996), 271--283.
+
+\bibitem{LV02}
+F. Lazebnik and R. Viglione,
+\doi{10.1002/jgt.10064}{An infinite series of regular edge- but not vertex-transitive
+graphs}, \emph{J. Graph Theory} \textbf{41} (2002), 249--258.
+
+\bibitem{LV04}
+F. Lazebnik and R. Viglione,
+\doi{10.1016/j.disc.2003.08.003}{On the connectivity of certain graphs of high girth},
+\emph{Discrete Math.} \textbf{277} (2004), 309--319.
+
+\bibitem{LW}
+F. Lazebnik and Y. Wang, \doi{10.37236/14054}{Some families of graphs,
+hypergraphs and digraphs defined by triangular systems of polynomial
+equations}, \emph{Electron. J. Combin.} (2026), Dynamic Survey DS28.
+
+\bibitem{Liu}
+D. Liu, Extremal problems for suspensions of even cycles,
+\href{https://arxiv.org/abs/2608.22414v2}{arXiv:2608.22414v2} (2026).
+
+\bibitem{Mubayi}
+D. Mubayi, \doi{10.1017/S0963548301005028}{Some exact results and new asymptotics
+for hypergraph Tur\'an numbers}, \emph{Combin. Probab. Comput.}
+\textbf{11} (2002), 299--309.
+
+\bibitem{Muk}
+S. Mukherjee, \doi{10.1016/j.ejc.2024.103935}{Extremal numbers of hypergraph suspensions
+of even cycles}, \emph{European J. Combin.} \textbf{118} (2024), 103935.
+
+\bibitem{Tar}
+V. Taranchuk, \doi{10.1016/j.disc.2023.113705}{A simple proof for the lower bound of
+the girth of graphs $D(n,q)$}, \emph{Discrete Math.} \textbf{347} (2024), 113705.
+
+\bibitem{TW}
+T.~A. Terlep and J. Williford, \doi{10.1137/11085298X}{Graphs from generalized
+Kac--Moody algebras}, \emph{SIAM J. Discrete Math.} \textbf{26} (2012), 1112--1120.
+
+\bibitem{Ust}
+V.~A. Ustimenko, \doi{10.1007/s10958-007-0453-2}{On linguistic dynamical systems,
+families of graphs of large girth, and cryptography},
+\emph{J. Math. Sci. (N.Y.)} \textbf{140} (2007), 461--471.
+
+\bibitem{UW}
+V.~A. Ustimenko and A.~J. Woldar, \doi{10.1016/S0195-6698(02)00119-1}{Extremal
+properties of regular and affine generalized $m$-gons as tactical configurations},
+\emph{European J. Combin.} \textbf{24} (2003), 99--111.
+
+\bibitem{Wenger}
+R. Wenger, \doi{10.1016/0095-8956(91)90097-4}{Extremal graphs with no $C^4$'s,
+$C^6$'s, or $C^{10}$'s}, \emph{J. Combin. Theory Ser. B} \textbf{52} (1991), 113--116.
+
+\bibitem{Woldar}
+A.~J. Woldar, \doi{10.2140/iig.2009.10.147}{On generalizing generalized polygons},
+\emph{Innov. Incidence Geom.} \textbf{10} (2009), 147--170.
+
+\bibitem{XCT}
+M. Xu, X. Cheng and Y. Tang, \doi{10.1016/j.ffa.2023.102296}{Girth of the algebraic
+bipartite graph $D(k,q)$}, \emph{Finite Fields Appl.} \textbf{92} (2023), 102296.
+We use the numbering of \href{https://arxiv.org/abs/2209.01896}{arXiv:2209.01896}.
+
+\end{thebibliography}
+\end{document}

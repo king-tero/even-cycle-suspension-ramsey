@@ -1,0 +1,8 @@
+{
+ "export_file_path": "suspensions.ndjson",
+ "use_stdin": false, "num_threads": 4,
+ "stack_size_bytes": 536870912,
+ "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "unpermitted_axiom_hard_error": true, "unsafe_permit_all_axioms": false,
+ "nat_extension": true, "string_extension": true, "print_success_message": true, "print_axioms": true, "pp_to_stdout": true
+}

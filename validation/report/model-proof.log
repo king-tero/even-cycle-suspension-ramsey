@@ -1,0 +1,6 @@
+ConLeche.main_json_model.{w} (V : Type w) [ConLeche.SetTheory V] {file : String} {fs : ConLeche.FS}
+  (h : (ConLeche.Driver.runArgs ["--", file]).CanGive fs 0) :
+  ∃ b r,
+    fs.file { toString := file } = some b ∧
+      ConLeche.Frontend.parseChunks [b] = Except.ok r ∧
+        ∃ model, ConLeche.IsModel V model fun x => x ∈ ConLeche.constantsOf r.decls.toList

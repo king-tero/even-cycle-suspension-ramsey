@@ -1,0 +1,185 @@
+def Suspension.Product.gamma.{u_1} : {H : Type u_1} → [Group H] → Set H → SimpleGraph (H ⊕ H) :=
+fun {H} [Group H] S => Suspension.Product.bipartiteGraph fun x y => x * y ∈ S
+def Suspension.Product.orderedProd.{u_1} : {H : Type u_1} → [Group H] → {n : ℕ} → (Fin n → H) → H :=
+fun {H} [Group H] {n} f => (List.ofFn f).prod
+def Suspension.Product.tupleLink.{u_1} : {H : Type u_1} →
+  [Group H] → {r : ℕ} → Set H → (Fin r → H) → Fin r → Fin r → SimpleGraph (H ⊕ H) :=
+fun {H} [Group H] {r} S base i j =>
+  Suspension.Product.bipartiteGraph fun x y =>
+    Suspension.Product.orderedProd (Function.update (Function.update base i x) j y) ∈ S
+def Suspension.ProductTupleRelation.{u_3} : {H : Type u_3} → [Group H] → {r : ℕ} → Set H → (Fin r → Fin r × H) → Prop :=
+fun {H} [Group H] {r} S e =>
+  ∃ π, (∀ (i : Fin r), (e (π i)).1 = i) ∧ (Suspension.Product.orderedProd fun i => (e (π i)).2) ∈ S
+def Suspension.suspended.{u_3} : {V : Type u_3} → SimpleGraph V → (r : ℕ) → (Fin r → Fin (r - 2) ⊕ V) → Prop :=
+fun {V} F r e => Function.Injective e ∧ ∃ x y, F.Adj x y ∧ Set.range e = Set.range Sum.inl ∪ {Sum.inr x, Sum.inr y}
+def Suspension.Transfer.PartiteRelation.{u_1, u_2, u_3} : {P : Type u_1} →
+  {U : Type u_2} →
+    {A : Type u_3} → [AddCommGroup A] → [Fintype P] → ((P → U) → Prop) → ((P → U) → A) → (P → P × U × A) → Prop :=
+fun {P} {U} {A} [AddCommGroup A] [Fintype P] admissible target e =>
+  ∃ π,
+    (∀ (i : P), (e (π i)).1 = i) ∧
+      (admissible fun i => (e (π i)).2.1) ∧ ∑ i, (e (π i)).2.2 = target fun i => (e (π i)).2.1
+def Suspension.Transfer.PatternFree.{u_1, u_2, u_3} : {P : Type u_1} →
+  {W : Type u_2} → {V : Type u_3} → ((P → W) → Prop) → ((P → V) → Prop) → Prop :=
+fun {P} {W} {V} pattern relation => ¬∃ f, Function.Injective f ∧ ∀ (e : P → W), pattern e → relation fun i => f (e i)
+def Suspension.Transfer.UniformEdge.{u_3, u_4} : (P : Type u_3) → Type u_4 → [Fintype P] → Type (max 0 u_4) :=
+fun P V [Fintype P] => { s // s.card = Fintype.card P }
+def Suspension.Transfer.NoMonochromatic.{u_1, u_2, u_3, u_4} : {P : Type u_1} →
+  {V : Type u_2} →
+    [inst : Fintype P] →
+      [DecidableEq V] →
+        {W : Type u_3} →
+          {C : Type u_4} →
+            (pattern : (P → W) → Prop) →
+              (∀ (e : P → W), pattern e → Function.Injective e) → (Suspension.Transfer.UniformEdge P V → C) → Prop :=
+fun {P} {V} [Fintype P] [DecidableEq V] {W} {C} pattern hp coloring =>
+  ¬∃ f c,
+      ∀ (e : P → W) (he : pattern e),
+        coloring (Suspension.Transfer.edgeOfEmbedding ({ toFun := e, inj' := ⋯ }.trans f)) = c
+def Suspension.Charts.chartCount : ℕ → ℕ → ℕ → ℕ :=
+fun g b r => (g + b - 1) * r.choose 2 + 1
+def Suspension.blockMapCount : ℕ → ℕ → ℕ → ℕ :=
+fun s g b => (2 * s * g + b - 1) / b
+def Suspension.transferConstant : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p r g b =>
+  Suspension.Charts.chartCount g b r * (p ^ (r - 1)).descFactorial r *
+    (p * r * (r - 1) * Suspension.blockMapCount (r - 1) g b) ^ (r - 1)
+structure Suspension.Central.Data.{u_4, u_5, u_6} (H : Type u_4) (G : Type u_5) (A : Type u_6) [Group H] [Group G]
+  [AddCommGroup A] : Type (max (max u_4 u_5) u_6)
+number of parameters: 6
+fields:
+  Suspension.Central.Data.projection : H →* G
+  Suspension.Central.Data.sectionMap : G → H
+  Suspension.Central.Data.section_rightInverse : ∀ (u : G), self.projection (self.sectionMap u) = u
+  Suspension.Central.Data.centralMap : Multiplicative A →* H
+  Suspension.Central.Data.central_injective : Function.Injective ⇑self.centralMap
+  Suspension.Central.Data.central_commute : ∀ (a : A) (h : H),
+      self.centralMap (Multiplicative.ofAdd a) * h = h * self.centralMap (Multiplicative.ofAdd a)
+  Suspension.Central.Data.kernel_exact : ∀ (h : H),
+      self.projection h = 1 ↔ ∃ a, self.centralMap (Multiplicative.ofAdd a) = h
+constructor:
+  Suspension.Central.Data.mk.{u_4, u_5, u_6} {H : Type u_4} {G : Type u_5} {A : Type u_6} [Group H] [Group G]
+    [AddCommGroup A] (projection : H →* G) (sectionMap : G → H)
+    (section_rightInverse : ∀ (u : G), projection (sectionMap u) = u) (centralMap : Multiplicative A →* H)
+    (central_injective : Function.Injective ⇑centralMap)
+    (central_commute :
+      ∀ (a : A) (h : H), centralMap (Multiplicative.ofAdd a) * h = h * centralMap (Multiplicative.ofAdd a))
+    (kernel_exact : ∀ (h : H), projection h = 1 ↔ ∃ a, centralMap (Multiplicative.ofAdd a) = h) :
+    Suspension.Central.Data H G A
+def Suspension.Trace.letter.{u_1} : {K : Type u_1} → [inst : Field K] → K → Suspension.Trace.PolyMat K :=
+fun {K} [Field K] x => Suspension.Trace.upper x * Suspension.Trace.lower (-x)
+def Suspension.Trace.CyclicallyAdmissible.{u_1} : {K : Type u_1} → K × K → List (K × K) → Prop :=
+fun {K} p l => Suspension.Trace.AdmissibleFrom (Suspension.Trace.lastLabel p.2 l) (p :: l)
+Suspension.Product.regularActionIso.{u_1, u_2, u_3} {H : Type u_1} [Group H] {P : Type u_2} {L : Type u_3}
+  [MulAction H P] [MulAction H L] (R : P → L → Prop) (invariant : ∀ (g : H) (p : P) (l : L), R (g • p) (g • l) ↔ R p l)
+  (regularP : Suspension.Product.Regular H P) (regularL : Suspension.Product.Regular H L) (p0 : P) (l0 : L) :
+  Suspension.Product.gamma (Suspension.Product.incidenceSet R p0 l0) ≃g Suspension.Product.bipartiteGraph R
+Suspension.Product.card_admissible_of_pos.{u_1} {H : Type u_1} [Group H] [Finite H] (S : Set H) (r : ℕ) (hr : 0 < r) :
+  Nat.card { f // Suspension.Product.orderedProd f ∈ S } = Nat.card ↑S * Nat.card H ^ (r - 1)
+Suspension.Product.tupleLinkIso.{u_1} {H : Type u_1} [Group H] {r : ℕ} (S : Set H) (base : Fin r → H) (i j : Fin r)
+  (hij : i < j) : Suspension.Product.tupleLink S base i j ≃g Suspension.Product.gamma S
+Suspension.Product.tupleLink_free.{u_1, u_2} {H : Type u_1} [Group H] {V : Type u_2} (F : SimpleGraph V) {r : ℕ}
+  (S : Set H) (base : Fin r → H) (i j : Fin r) (hij : i < j) (hfree : ¬F.IsContained (Suspension.Product.gamma S)) :
+  ¬F.IsContained (Suspension.Product.tupleLink S base i j)
+Suspension.productTupleRelation_patternFree.{u_1, u_2} {H : Type u_1} {V : Type u_2} [Group H] (F : SimpleGraph V)
+  (S : Set H) (r : ℕ) (hr : 3 ≤ r) (hnoisolates : ∀ (v : V), ∃ w, F.Adj v w) (hedge : ∃ x y, F.Adj x y)
+  (hfree : ¬F.IsContained (Suspension.Product.gamma S)) :
+  Suspension.Transfer.PatternFree (Suspension.suspended F r) (Suspension.ProductTupleRelation S)
+Suspension.Central.quotient_data_exists {H k : Type} [Group H] [AddCommGroup k] (π : H →* Multiplicative k) (S : Set H)
+  (hS : Function.Bijective fun h => Multiplicative.toAdd (π ↑h)) (ζ : Multiplicative k →* H)
+  (hinj : Function.Injective ⇑ζ) (hcentral : ∀ (a : Multiplicative k) (h : H), ζ a * h = h * ζ a)
+  (hkernel : ∀ (a : Multiplicative k), π (ζ a) = 1) :
+  ∃ G iG D πbar s,
+    (∀ (h : H), πbar (D.projection h) = π h) ∧
+      (∀ (a : k), πbar (D.projection (s a)) = Multiplicative.ofAdd a) ∧ Set.range s = S ∧ (Finite H → Finite G)
+Suspension.Central.translate_partition.{u_2, u_4} {G : Type u_2} [Group G] {k : Type u_4} [AddCommGroup k]
+  (π : G →* Multiplicative k) (s : k → G) (hs : ∀ (a : k), π (s a) = Multiplicative.ofAdd a) (u : G) :
+  ∃! ν, u ∈ Suspension.Central.translate π s ν
+Suspension.Central.card_indices_power.{u_1, u_2, u_3, u_4} {H : Type u_1} {G : Type u_2} {A : Type u_3} [Group H]
+  [Group G] [AddCommGroup A] {k : Type u_4} [AddCommGroup k] (D : Suspension.Central.Data H G A)
+  (π : G →* Multiplicative k) (s : k → G) (hs : ∀ (a : k), π (s a) = Multiplicative.ofAdd a) (q n : ℕ) (hq : 0 < q)
+  (hn : 2 ≤ n) (hH : Nat.card H = q ^ n) (hA : Nat.card A = q) (hk : Nat.card k = q) : Nat.card ↥π.ker = q ^ (n - 2)
+Suspension.Central.central_reduction.{u_1, u_2, u_3, u_4} {H : Type u_1} {G : Type u_2} {A : Type u_3} [Group H]
+  [Group G] [AddCommGroup A] {k : Type u_4} [AddCommGroup k] (D : Suspension.Central.Data H G A)
+  (π : G →* Multiplicative k) (s : k → H) (hs : ∀ (a : k), π (D.projection (s a)) = Multiplicative.ofAdd a) (ν : ↥π.ker)
+  (νhat : H) (hνhat : D.projection νhat = ↑ν) {r : ℕ} (u : Fin r → G)
+  (hadm : Suspension.Central.orderedProduct u ∈ Suspension.Central.translate π (fun a => D.projection (s a)) ν) :
+  ∃! t,
+    (Suspension.Central.orderedProduct fun i => D.sectionMap (u i)) =
+        s (Multiplicative.toAdd (π (Suspension.Central.orderedProduct u))) * νhat * D.label (-t) ∧
+      ∀ (labels : Fin r → A),
+        (∃ c, (Suspension.Central.orderedProduct fun i => D.sectionMap (u i) * D.label (labels i)) = s c * νhat) ↔
+          ∑ i, labels i = t
+Suspension.Charts.separating_charts.{u_1} {k : Type u_1} [Field k] [Fintype k] (g b r : ℕ) (hg : 0 < g) (hb : 0 < b)
+  (hq : Suspension.Charts.chartCount g b r ≤ Fintype.card k) :
+  ∃ charts,
+    ∀ (x : Fin r → Fin (g + b) → k), Function.Injective x → ∃ i, Function.Injective fun j => ((charts i) (x j)).1
+Suspension.exists_blocks (k : Type) [Field k] [Fintype k] (p e g b s : ℕ) [hp : Fact (Nat.Prime p)]
+  (hcard : Fintype.card k = p ^ e) (hs : 0 < s) (hg : 0 < g) (hb : 0 < b) (heb : s ≤ e * b) :
+  Nonempty (Suspension.Blocks k p e g b s)
+Suspension.Transfer.coverColor_card_bound_dimensions.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {P : Type u_1} {D : Type u_2}
+  {N : Type u_3} {F : Type u_4} {J : Type u_5} [Fintype P] [DecidableEq P] [Fintype D] [Fintype N] [Fintype F]
+  [Fintype J] [DecidableEq J] (K : J → Type u_6) (I : J → Type u_7) [(j : J) → Fintype (K j)] [(j : J) → Fintype (I j)]
+  (p e b H : ℕ) (dimensions : J → ℕ) (base_size : Fintype.card F = p)
+  (sizes : ∀ (j : J), Fintype.card (K j) = p ^ dimensions j) (total : ∑ j, dimensions j = e * b)
+  (indices : ∀ (j : J), Fintype.card (I j) ≤ H) :
+  Fintype.card (Suspension.Transfer.CoverColor P D N F K I) ≤
+    Fintype.card D * Fintype.card N * (p ^ Fintype.card J).descFactorial (Fintype.card P) *
+        (p * Fintype.card P * (Fintype.card P - 1) * H) ^ Fintype.card J *
+      (p ^ e) ^ b
+Suspension.transfer_for_sums.{u_1} (k : Type) [Field k] [Fintype k] [DecidableEq k] (p e g b r B : ℕ)
+  [Fact (Nat.Prime p)] (hcard : Fintype.card k = p ^ e) (hg : 0 < g) (hb : 0 < b) (hr : 2 ≤ r)
+  (hq : Suspension.Charts.chartCount g b r ≤ p ^ e) (hblocks : r - 1 ≤ e * b) {W : Type u_1}
+  (pattern : (Fin r → W) → Prop) (pattern_injective : ∀ (edge : Fin r → W), pattern edge → Function.Injective edge)
+  (admissible : Fin B → (Fin r → Fin g → k) → Prop) (target : Fin B → (Fin r → Fin g → k) → Fin b → k)
+  (admissible_cover : ∀ (u : Fin r → Fin g → k), ∃ ν, admissible ν u)
+  (target_free :
+    ∀ (ν : Fin B),
+      Suspension.Transfer.PatternFree pattern (Suspension.Transfer.PartiteRelation (admissible ν) (target ν))) :
+  ∃ C fin coloring,
+    Suspension.Transfer.NoMonochromatic pattern pattern_injective coloring ∧
+      Fintype.card C ≤ Suspension.transferConstant p r g b * B * (p ^ e) ^ b ∧
+        Fintype.card (Fin (g + b) → k) = (p ^ e) ^ (g + b)
+Suspension.Trace.alternating_trace_sub_two_top_coeff_ne_zero.{u_1} {K : Type u_1} [Field K] (p : K × K)
+  (l : List (K × K)) (hadm : Suspension.Trace.CyclicallyAdmissible p l) :
+  (Matrix.trace (Suspension.Trace.alternatingWord (p :: l)) - 2).coeff (p :: l).length ≠ 0
+Suspension.Trace.no_short_closed_group_walk_even.{u_1} {K : Type u_1} [Field K] (p : K × K) (l : List (K × K)) (m : ℕ)
+  (left : Suspension.Trace.EvenQuotient K m)
+  (steps : List (Suspension.Trace.EvenQuotient K m × Suspension.Trace.EvenQuotient K m))
+  (hclose : Suspension.Trace.lastLeftVertex left steps = left)
+  (hedges :
+    List.map (fun q => (Suspension.Trace.evenLetter m q.1, Suspension.Trace.evenLetter m q.2)) (p :: l) =
+      Suspension.Trace.cycleEdgePairs left steps)
+  (hadm : Suspension.Trace.CyclicallyAdmissible p l) (hlen : (p :: l).length ≤ 2 * m) : False
+Suspension.Trace.no_short_closed_group_walk_odd.{u_1} {K : Type u_1} [Field K] (p : K × K) (l : List (K × K)) (m : ℕ)
+  (left : (Suspension.Trace.Mat (Polynomial K ⧸ Suspension.Trace.truncationIdeal m))ˣ)
+  (steps :
+    List
+      ((Suspension.Trace.Mat (Polynomial K ⧸ Suspension.Trace.truncationIdeal m))ˣ ×
+        (Suspension.Trace.Mat (Polynomial K ⧸ Suspension.Trace.truncationIdeal m))ˣ))
+  (hclose : Suspension.Trace.lastLeftVertex left steps = left)
+  (hedges :
+    List.map (fun q => (Suspension.Trace.reducedLetterUnit m q.1, Suspension.Trace.reducedLetterUnit m q.2)) (p :: l) =
+      Suspension.Trace.cycleEdgePairs left steps)
+  (hadm : Suspension.Trace.CyclicallyAdmissible p l) (hlen : (p :: l).length ≤ 2 * m - 1) (hm : 0 < m) : False
+Suspension.central_group_transfer.{u_1} (H G k : Type) [Group H] [Group G] [Fintype H] [DecidableEq H] [Field k]
+  [Fintype k] [DecidableEq k] (D : Suspension.Central.Data H G k) (π : G →* Multiplicative k) (s : k → H)
+  (hs : ∀ (x : k), π (D.projection (s x)) = Multiplicative.ofAdd x) (p e a r : ℕ) [Fact (Nat.Prime p)]
+  (hcard : Fintype.card k = p ^ e) (hH : Fintype.card H = (p ^ e) ^ a) (ha : 2 ≤ a) (hr : 3 ≤ r)
+  (hq : (a - 1) * r.choose 2 + 1 ≤ p ^ e) (he : r - 1 ≤ e) {W : Type u_1} (pattern : (Fin r → W) → Prop)
+  (pattern_injective : ∀ (edge : Fin r → W), pattern edge → Function.Injective edge)
+  (product_free : Suspension.Transfer.PatternFree pattern (Suspension.ProductTupleRelation (Set.range s))) :
+  ∃ C fin coloring,
+    Suspension.Transfer.NoMonochromatic pattern pattern_injective coloring ∧
+      Fintype.card C ≤ Suspension.transferConstant p r (a - 1) 1 * (p ^ e) ^ (a - 1)
+Suspension.suspension_coloring.{u_1} {H k : Type} [Group H] [Fintype H] [DecidableEq H] [Field k] [Fintype k]
+  [DecidableEq k] (p e a r : ℕ) [Fact (Nat.Prime p)] (hcard : Fintype.card k = p ^ e)
+  (hH : Fintype.card H = (p ^ e) ^ a) (ha : 2 ≤ a) (hr : 3 ≤ r) (hq : (a - 1) * r.choose 2 + 1 ≤ p ^ e) (he : r - 1 ≤ e)
+  (π : H →* Multiplicative k) (S : Set H) (hS : Function.Bijective fun h => Multiplicative.toAdd (π ↑h))
+  (ζ : Multiplicative k →* H) (hinj : Function.Injective ⇑ζ)
+  (hcentral : ∀ (x : Multiplicative k) (h : H), ζ x * h = h * ζ x) (hkernel : ∀ (x : Multiplicative k), π (ζ x) = 1)
+  {V : Type u_1} (F : SimpleGraph V) (hnoisolates : ∀ (v : V), ∃ w, F.Adj v w)
+  (hfree : ¬F.IsContained (Suspension.Product.gamma S)) :
+  ∃ C fin coloring,
+    Suspension.Transfer.NoMonochromatic (Suspension.suspended F r) ⋯ coloring ∧
+      Fintype.card C ≤ Suspension.transferConstant p r (a - 1) 1 * (p ^ e) ^ (a - 1)

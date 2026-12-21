@@ -1,0 +1,4 @@
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
+con-leche: stats: check pool: 0.002s wall, 64 workers, 108 records, busy 0.007s (5.2%); tail 0.000s after the last start, 10 busy then, 0.000s worker-time in it (2.8%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: invalid: type mismatch in theorem Suspension.Transfer.coordinate_pair_separator [at theorem Suspension.Transfer.coordinate_pair_separator, fold position 107] (--verified) t=0.0s
