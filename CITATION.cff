@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this research, Lean 4 formalization, or verification suite, please cite the archived paper below."
+type: software
+title: "Turán and multicolour Ramsey bounds for suspensions of even cycles"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+repository-code: "https://github.com/king-tero/even-cycle-suspension-ramsey"
+url: "https://doi.org/10.5281/zenodo.25501829"
+doi: "10.5281/zenodo.25501829"
+license: "Apache-2.0"
+date-released: "2026-12-21"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "Turán and multicolour Ramsey bounds for suspensions of even cycles"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25501829"
+  url: "https://doi.org/10.5281/zenodo.25501829"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25501829"
+      description: "DataCite / Zenodo archival DOI"
+    - type: other
+      value: "certxiv:2612.00150"
+      description: "certXiv publication (https://certxiv.org/abs/certxiv:2612.00150)"
+    - type: other
+      value: "hexagon:2612.05600"
+      description: "Hexagon preprint (hexagon:2612.05600)"

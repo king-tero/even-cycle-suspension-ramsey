@@ -3,6 +3,9 @@
 Bernardo Quintero
 
 [![Verify the article package](https://github.com/king-tero/even-cycle-suspension-ramsey/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/even-cycle-suspension-ramsey/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25501829.svg)](https://doi.org/10.5281/zenodo.25501829)
+
+**DOI:** [`10.5281/zenodo.25501829`](https://doi.org/10.5281/zenodo.25501829) · **certXiv:** [certxiv:2612.00150](https://certxiv.org/abs/certxiv:2612.00150) · **Hexagon:** `hexagon:2612.05600` · **Author:** Bernardo Quintero ([ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X))
 
 [Article](suspensions.pdf) · [Source](suspensions.tex) · [Formal statements](validation/report/statements.txt)
 
